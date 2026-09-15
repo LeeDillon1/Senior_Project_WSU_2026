@@ -1,6 +1,7 @@
 # Senior_Project_WSU_2026
 Conducted tests and scans are only in my PERSONALLY AUTHORIZED lab environment.
-A small business network that can monitor traffic, Detect common attacks,generate alerts, log incidents, and perform selected automated responses.
+
+A small business network built to monitor traffic, Detect common attacks, generate alerts, log incidents, perform selected automated responses, and provide documentation of the network.
 
 Ill be breaking things up weekly as they are completed starting with week 2
 
