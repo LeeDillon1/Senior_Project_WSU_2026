@@ -1,0 +1,26 @@
+Evidence path,Original source,What it demonstrates
+01_Initial_Network_Setup/02_Initial_Interface_Assignments.png,Previously curated master ZIP,Retained from prior reviewed package; see original index.
+01_Initial_Network_Setup/01_OPNsense_Installer.png,Previously curated master ZIP,Retained from prior reviewed package; see original index.
+01_Initial_Network_Setup/03_Installed_System_Boot.png,Previously curated master ZIP,Retained from prior reviewed package; see original index.
+10_Automated_Response/01_SMB_test_failures_and_timeouts.png,Previously curated master ZIP,Retained from prior reviewed package; see original index.
+10_Automated_Response/02_Wazuh_agents_and_automatic_response.png,Previously curated master ZIP,Retained from prior reviewed package; see original index.
+10_Automated_Response/03_SMB_connectivity_restored.png,Previously curated master ZIP,Retained from prior reviewed package; see original index.
+09_Threat_Detection/01_CLIENT01_failed_logon_rule_60122.png,Previously curated master ZIP,Retained from prior reviewed package; see original index.
+01_Virtualization/Windows_Server_VM_configuration.png,Screenshot 2026-10-14 143605.png,"VM creation wizard: 4 GB RAM, 2 cores, VMnet3."
+04_Active_Directory_DNS/Domain_ADUC.png,Screenshot 2026-10-14 151016.png,AD Users and Computers shows cyberlab.local.
+04_Active_Directory_DNS/Employee_accounts.png,Screenshot 2026-10-14 164636.png,"Finance, General and IT user accounts."
+05_File_Server/Finance_NTFS_permissions.png,Screenshot 2026-10-14 170235.png,Finance group Modify permission; administrators and SYSTEM full control.
+05_File_Server/SMB_test_summary.png,Screenshot 2026-10-14 184609.png,"Recorded test summary: 8 passed, 0 failed; self-reported test record."
+06_Client_GPO/Drive_mapping_policy.png,Screenshot 2026-10-28 134418.png,Group Policy drive mapping configuration.
+06_Client_GPO/Successful_S_drive_mapping.png,Screenshot 2026-10-28 140338.png,Successful policy refresh and S: mapping to domain DFS share.
+03_OPNsense/Interface_assignments_Nov04.png,Screenshot 2026-11-04 150513.png,Historical interface assignments; not necessarily final.
+07_Wazuh/Three_active_agents_dashboard.png,Screenshot 2026-11-04 152550.png,"DC1, FILE01 and CLIENT01 active in dashboard."
+08_Log_Collection/Remote_syslog_configuration.png,Screenshot 2026-11-04 153738.png,Enabled UDP syslog destination 10.10.60.10; configuration evidence.
+02_Network_Architecture/Final_logical_topology.png,Screenshot 2026-11-27 170428.png,Logical topology diagram displayed on WAZUH01; design evidence.
+10_Automated_Response/Response_workflow_diagram.png,Screenshot 2026-11-27 171156.png,Security response workflow diagram; design evidence.
+11_Final_Validation/Agent_health_and_resources.png,Screenshot 2026-11-27 151128.png,"All three agents active; 4 CPUs, 7.7 GiB RAM."
+10_Automated_Response/Rule_and_response_validation.png,Screenshot 2026-11-27 152030.png,Corrected validation commands exit 0; rule 100200 and 60 second timeout.
+10_Automated_Response/Rule100200_and_block_unblock_log.png,Screenshot 2026-11-27 152412.png,Level 10 alert and successful add/delete log entries.
+11_Final_Validation/Evidence_copy_verification.png,Screenshot 2026-11-27 154952.png,Nine evidence files copied; recursive diff shows no differences.
+12_Backup_Recovery/Backup_verification_report_present.png,Screenshot 2026-11-27 155633.png,Backup verification report listed; does not prove restore test.
+11_Final_Validation/Host_submission_inventory.png,Screenshot 2026-11-27 173405.png,Windows host submission folder inventory and file counts.

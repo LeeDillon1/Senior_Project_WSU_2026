@@ -1,0 +1,5 @@
+CYBR4790 expanded evidence package
+25 selected screenshots across 12 categories.
+Use MASTER_EVIDENCE_INDEX.csv for captions and provenance. Earlier index files are retained for provenance.
+Selection is targeted, not an exhaustive review of all 926 images. Historical interface assignments are not final architecture. Firewall rule matrix, direct syslog receipt, DNS query, Suricata alert, FIM alert and backup restore proof still need direct evidence if required. Backup report listing does not prove recovery. Original archive unchanged. Review screenshots for sensitive information before submission.
+Recommended report figures: final logical topology, Finance NTFS permissions, SMB test summary, successful S drive mapping, active agents dashboard, rule100200 and block/unblock log, restored SMB connectivity.

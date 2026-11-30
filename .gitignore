@@ -1,0 +1,65 @@
+
+# Credentials and secrets
+.env
+.env.*
+credentials
+credentials.*
+secrets/
+secrets.*
+passwords.*
+api_keys.*
+*.key
+*.pem
+*.crt
+*.pfx
+*.p12
+
+# Raw security logs and packet captures
+*.log
+*.pcap
+*.pcapng
+archives.json
+alerts.json
+
+# Private configuration and backups
+config.xml
+ossec.conf
+*.bak
+*.backup
+backups/
+private/
+
+# Virtual machine files
+*.vmdk
+*.vmx
+*.vmem
+*.vmsn
+*.nvram
+*.vdi
+*.iso
+*.ova
+*.ovf
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Microsoft Office temporary files
+~$*
+
+# Editor settings
+.vscode/
+.idea/
+
+# Compressed archives
+*.zip
+*.tar
+*.gz
+*.7z

@@ -1,325 +1,354 @@
-# Senior_Project_WSU_2026
-Conducted tests and scans are only in my PERSONALLY AUTHORIZED lab environment.
 
-A small business network built to monitor traffic, Detect common attacks, generate alerts, log incidents, perform selected automated responses, and provide documentation of the network.
+# Small Business Network Security and Automated Incident Response Lab
 
-Ill be breaking things up weekly as they are completed starting with week 2
+## CYBR 4790 — Senior Capstone Project
 
+**Author:** Dillon Lee  
+**Institution:** Weber State University  
+**Semester:** Fall 2026  
+**Field:** Cybersecurity and Network Management  
+**Project Hours:** Approximately 134 hours  
 
-Week 2 — Threat Modeling & Security Requirements
-Main goal: Determine what could realistically go wrong.
+---
+## Live Project Website
 
-Tasks
+[View the Senior Project Website](https://leedillon1.github.io/Senior_Project_WSU_2026/)
 
-    Identify important assets.
-    Identify potential attackers/threats.
-    Identify vulnerabilities that could be exploited.
-    Identify consequences of compromise.
-    Create a threat model.
-    Determine security requirements for the organization.
-    Begin mapping risks to security controls.
+The published website provides an interactive project overview, network architecture, security implementation details, testing results, and access to project deliverables.
 
-Example threats
+The operational security lab remains isolated within a private VMware environment and is demonstrated separately.
 
-    Credential theft
-    Ransomware
-    Phishing
-    Unauthorized network access
-    Weak passwords
-    Excessive privileges
-    Unpatched systems
-    Poor network segmentation
+## Project Overview
 
-Deliverables
+This senior capstone project demonstrates the design, implementation, monitoring, and security validation of a simulated small business network using virtualization and freely available security technologies.
 
-    Asset classification
-    Threat model
-    Threat/risk matrix
-    Security requirements document
+The primary objective was to develop a functional enterprise-style environment capable of monitoring network and endpoint activity, detecting suspicious behavior, generating security alerts, and performing selected automated incident response actions without requiring additional paid security software.
 
-End-of-week question:
+All security testing was conducted exclusively within a personally owned and authorized virtual lab environment.
 
+## Project Objectives
 
-Week 3 — Network Architecture & Design
-Main goal: Design the network you’re going to build.
+- Design and implement a segmented business network.
+- Deploy centralized identity and access management.
+- Implement secure file sharing and role-based access controls.
+- Establish centralized security monitoring and logging.
+- Detect suspicious authentication activity.
+- Monitor unauthorized file modifications.
+- Integrate firewall logs with a centralized SIEM.
+- Implement automated firewall-based incident response.
+- Validate security controls through controlled testing.
+- Document architecture, configurations, risks, and results.
 
-Tasks
+## Technology Stack
 
-    Create network topology.
-    Design IP addressing.
-    Create VLAN structure.
-    Determine firewall zones.
-    Determine where servers will reside.
-    Determine where employee devices will reside.
-    Design management and monitoring networks.
-    Define allowed communication between VLANs.
+| Technology | Purpose |
+|---|---|
+| VMware Workstation | Virtualization and virtual networking |
+| OPNsense | Firewall, routing, segmentation, and automated blocking |
+| Windows Server | Active Directory, DNS, and file services |
+| Windows 11 Pro | Domain-joined employee workstation |
+| Ubuntu Server | Security monitoring infrastructure |
+| Ubuntu Desktop | Linux employee workstation |
+| Kali Linux | Authorized security testing |
+| Wazuh | SIEM, endpoint monitoring, and active response |
+| Python | Automated incident response scripting |
+| PowerShell | Windows administration and validation |
+| Bash | Linux administration and troubleshooting |
+| Wireshark and tcpdump | Network traffic analysis |
+| Git and GitHub | Version control and documentation |
+| Visual Studio Code | Script and documentation development |
 
-Deliverables
+## Network Architecture
 
-    Professional network diagram
-    IP addressing plan
-    VLAN plan
-    Firewall-zone design
-    Network requirements
+The environment uses multiple virtual network segments connected through an OPNsense firewall. The implementation combines tagged VLANs with dedicated virtual network interfaces.
 
-End-of-week question:
+### Implemented Network Segments
 
+| Network | Subnet | Gateway |
+|---|---|---|
+| LAN | 10.10.10.0/24 | 10.10.10.1 |
+| VLAN 20 | 10.10.20.0/24 | 10.10.20.1 |
+| Windows Client Network | 10.10.25.0/24 | 10.10.25.1 |
+| Server Network | 10.10.30.0/24 | 10.10.30.1 |
+| VLAN 40 | 10.10.40.0/24 | 10.10.40.1 |
+| Security Management | 10.10.60.0/24 | 10.10.60.1 |
+
+The architecture evolved throughout implementation to accommodate virtualization requirements, connectivity troubleshooting, and security monitoring.
 
+## System Inventory
 
-Week 4 — Build the Initial Environment
-Main goal: Build your simulated business network.
+| System | Role |
+|---|---|
+| OPNsense | Firewall and network gateway |
+| DC1 | Active Directory Domain Services and DNS |
+| FILE01 | Centralized SMB file server |
+| CLIENT01 | Domain-joined Windows workstation |
+| WAZUH01 | Centralized security monitoring |
+| Ubuntu Desktop | Linux workstation |
+| Kali Linux | Controlled security testing workstation |
 
-Tasks
+## Active Directory and Access Management
 
-    Install virtualization platform.
-    Deploy firewall/router.
-    Create VLANs.
-    Deploy Windows systems.
-    Deploy Linux system(s).
-    Configure servers.
-    Configure DNS/DHCP.
-    Create users/groups.
-    Establish initial network connectivity.
-Deliverables
+The Windows environment uses the cyberlab.local Active Directory domain to provide centralized identity management.
 
-    Functional lab environment
-    Initial network diagram
-    System inventory
-    Configuration notes
-    Screenshots/evidence
+Implemented capabilities include:
 
-End-of-week question:
+- Active Directory Domain Services
+- Centralized DNS
+- Domain users and security groups
+- Role-based access control
+- NTFS and SMB permissions
+- Group Policy
+- DFS namespace
+- Automatic network drive mapping
+- Authorized and unauthorized access validation
 
+Eight documented file-access tests were completed successfully.
 
-Week 5 — Asset Discovery & Security Baseline
-Main goal: Find out exactly what’s running.
+## Security Monitoring
 
-Tasks:
+Wazuh was deployed as the centralized security monitoring platform.
 
-    Scan the network.
-    Identify hosts.
-    Identify open ports.
-    Identify services.
-    Identify operating systems.
-    Document software.
-    Identify user accounts.
-    Identify administrative accounts.
-    Document current firewall rules.
-    Establish a baseline of the network.
-Deliverables:
+Windows agents were successfully deployed to:
 
-    Complete asset inventory
-    Network/service inventory
-    Initial security baseline
-    Network scan results
-    
-End-of-week question:
+- DC1
+- FILE01
+- CLIENT01
 
+Monitoring capabilities include:
 
-Week 6 — Vulnerability Assessment
-Main goal: Identify actual security weaknesses.
+- Windows Security Event Logs
+- Successful authentication events
+- Failed authentication events
+- File Integrity Monitoring
+- OPNsense firewall log collection
+- Custom log decoding
+- Authentication event correlation
+- Automated active response
 
-Tasks
+OPNsense forwards firewall logs to Wazuh using syslog.
+
+A custom decoder was developed to extract relevant firewall event information, including source addresses, destination addresses, protocols, and destination ports.
+
+## Automated Incident Response
+
+One of the primary accomplishments of this project was integrating Wazuh with OPNsense to automatically respond to suspicious authentication activity.
+
+The automated response workflow consists of:
+
+1. Repeated failed authentication attempts occur.
+2. Windows records failed authentication events.
+3. The Wazuh agent forwards the events.
+4. Wazuh correlates repeated authentication failures.
+5. A custom detection rule generates a security alert.
+6. A Python active-response script communicates with the OPNsense API.
+7. The authorized test source is added to a firewall blocklist.
+8. OPNsense blocks subsequent network communication.
+9. The temporary block expires.
+10. Normal network connectivity is restored.
+
+The response script incorporates IP address validation, restricted test-source scope, certificate verification, and externally stored API credentials.
+
+## Security Testing and Validation
+
+| Security Control | Result |
+|---|---|
+| VLAN tagging and connectivity | PASS |
+| DHCP address assignment | PASS |
+| DNS resolution | PASS |
+| Active Directory deployment | PASS |
+| Windows domain membership | PASS |
+| Group Policy drive mapping | PASS |
+| SMB access control tests | PASS — 8/8 |
+| Unauthorized file access prevention | PASS |
+| Wazuh Windows agent connectivity | PASS |
+| Windows failed authentication detection | PASS |
+| File Integrity Monitoring | PASS |
+| OPNsense syslog integration | PASS |
+| Custom firewall log decoding | PASS |
+| Authentication event correlation | PASS |
+| Automated firewall blocking | PASS |
+| Automatic block removal | PASS |
+| Network connectivity restoration | PASS |
 
-    Perform authorized vulnerability scans.
-    Review open ports/services.
-    Identify outdated software.
-    Identify configuration problems.
-    Check authentication controls.
-    Examine firewall configuration.
-    Examine system security settings.
-    Validate important findings.
-    Document evidence.
+### Automated Response Test Results
 
-For every vulnerability, document the following:
+During controlled authentication testing, repeated failed SMB authentication attempts generated a correlated Wazuh security alert.
 
-Finding:
+The automated response successfully blocked the authorized test workstation through OPNsense. Subsequent connection attempts timed out while the block was active.
 
+The block was automatically removed after approximately 60 seconds, and network connectivity was restored.
 
-Affected System:
+This demonstrated an end-to-end detection, response, and recovery workflow.
 
+## Repository Structure
 
-Evidence:
+| Directory | Purpose |
+|---|---|
+| docs/ | Project documentation and sprint reports |
+| architecture/ | Network diagrams and architecture documentation |
+| configs/ | Sanitized security configuration examples |
+| scripts/ | Automated incident response scripts |
+| evidence/ | Sanitized testing evidence |
+| reports/ | Final project and security validation reports |
+| presentation/ | Final presentation materials |
 
+### Original Project Documentation
 
-Severity:
+- [Original Project Roadmap](docs/Original_Project_Roadmap.md)
+- [Week 4 Implementation](docs/Week_04_Implementation.md)
 
-
-Business Impact:
-
-
-Recommended Fix:
-
-Deliverables
-
-    Vulnerability assessment report
-    Vulnerability evidence
-    Remediation recommendations
-    Initial findings summary
-
-End-of-week question:
-
-
-
-Week 7 — Risk Assessment & Remediation Planning
-
-Main goal: Turn technical vulnerabilities into business risks.
-Centralized logging
-
-Deliverables
-
-    Risk register
-    Risk matrix
-    Remediation plan
-    Prioritized security roadmap
-
-End-of-week question:
-
-
-
-Week 8 — Network & System Hardening
-
-
-Main goal: Fix the highest-priority problems.
-
-Network tasks
-
-    Implement VLAN segmentation.
-    Configure firewall rules.
-    Restrict unnecessary traffic.
-    Isolate guest/untrusted systems.
-    Restrict administrative access.
-    Remove unnecessary services.
-
-System tasks
-
-    Harden Windows systems.
-    Harden Linux systems.
-    Improve password policies.
-    Disable unnecessary accounts.
-    Reduce administrative privileges.
-    Apply patches.
-    Configure host firewalls.
-    Improve file permissions.
-
-Deliverables
-
-    Hardened environment
-    Firewall rule documentation
-    System-hardening checklist
-    Updated network diagram
-    Before/after configuration evidence
-
-End-of-week question:
-
-
-Week 9 — Security Monitoring & SIEM
-
-
-Main goal: Make the environment capable of detecting suspicious activity.
-Implement monitoring platform.
-
-Potentially use:
-
-Wazuh + Windows + Linux + firewall logs
-
-Tasks
-
-    Deploy monitoring platform.
-    Configure log collection.
-    Connect Windows systems.
-    Connect Linux systems.
-    Connect firewall.
-    Create dashboards.
-    Configure alerts.
-    Identify important security events.
-
-Monitor things such as:
-
-    Failed logins
-    Successful logins
-    Privilege changes
-    New accounts
-    Suspicious network activity
-    Firewall blocks
-
-Deliverables
-
-    Working monitoring environment
-    Security dashboard
-    Log-collection architecture
-    Detection rules
-    Monitoring documentation
-
-End-of-week question:
-
-
-Week 10 — Controlled Security Testing & Incident Response
-Main goal: Prove that your security controls actually work.
-
-    Conducted tests and scans are only in my PERSONAL lab environment.
-
-Test 1 — Authentication attack
-
-Generate repeated failed authentication attempts.
-
-
-Test 2 — Network scanning
-
-Perform an authorized network/service scan.
-
-
-
-Test 3 — Unauthorized network access
-
-Attempt to access a restricted server from an unauthorized VLAN.
-
-
-
-Test 4 — Privilege abuse
-
-Simulate suspicious privileged activity.
-
-
-Created incident-response process:
-
-
-LESSONS LEARNED
-
-Deliverables
-
-    Security test plan
-    Test results
-    Screenshots/evidence
-    Incident-response plan
-    Sample incident report
-
-End-of-week question:
-
-
-Week 11 — Final Security Assessment & Validation
-
-Main goal: Prove that the project made the network more secure.
-Repeat Week 6 assessment.
-
-Compare-
-
-Before:
-
-After:
-
-Also test:
-
-    VLAN isolation
-    Firewall rules
-    Account controls
-    Monitoring
-    Detection
-    Incident response
-
-Deliverables
-
-    Final vulnerability assessment
-    Before/after comparison
-    Security validation report
-    Updated risk register
+Additional deliverables will be organized within the corresponding repository directories.
+
+## Installation and Reproduction
+
+The project is designed to operate within a private virtual lab.
+
+### General Deployment Requirements
+
+- A computer capable of running multiple virtual machines
+- VMware Workstation or a compatible virtualization platform
+- OPNsense installation media
+- Windows Server installation media
+- Windows 11 installation media
+- Ubuntu Server and Desktop installation media
+- Wazuh installation packages
+- Python 3
+- Git
+
+### Deployment Sequence
+
+1. Configure the virtual networking environment.
+2. Deploy OPNsense and configure network interfaces.
+3. Configure routing, firewall policies, and network segmentation.
+4. Deploy Windows Server and configure Active Directory and DNS.
+5. Deploy the file server and configure access permissions.
+6. Deploy employee workstations.
+7. Join the Windows workstation to the domain.
+8. Configure Group Policy and network drive mapping.
+9. Deploy the Wazuh monitoring infrastructure.
+10. Install and configure endpoint agents.
+11. Integrate OPNsense syslog forwarding.
+12. Configure custom detection rules and decoders.
+13. Configure restricted automated incident response.
+14. Conduct authorized security validation.
+
+Environment-specific credentials, certificates, and API secrets must be generated independently and are not included in this repository.
+
+## Security Principles
+
+The project incorporates the following cybersecurity principles:
+
+- Defense in depth
+- Least privilege
+- Role-based access control
+- Network segmentation
+- Centralized logging
+- Continuous monitoring
+- Incident detection and response
+- Security automation
+- Risk-based decision-making
+- Controlled security validation
+
+## Framework Alignment
+
+The project demonstrates practical concepts associated with:
+
+- NIST Cybersecurity Framework
+- NIST SP 800-53
+- CIS Critical Security Controls
+- ISO/IEC 27001
+- MITRE ATT&CK
+
+These frameworks informed security design concepts. The environment has not undergone formal compliance certification.
+
+## Project Limitations
+
+This project is an educational proof of concept rather than a production-certified business network.
+
+Known limitations include:
+
+- Limited physical computing resources.
+- Some temporary permissive firewall rules remain.
+- Full least-privilege network enforcement requires additional refinement.
+- Automated response is restricted to an authorized test source.
+- Additional intrusion detection capabilities require future implementation.
+- Comprehensive disaster recovery testing remains future work.
+- The virtual lab is not publicly accessible.
+
+These limitations are documented to accurately represent the implemented environment and identify opportunities for improvement.
+
+## Future Improvements
+
+- Implement stricter inter-network firewall policies.
+- Integrate Suricata or Zeek.
+- Expand detection rules and security dashboards.
+- Implement additional automated response safeguards.
+- Improve vulnerability management.
+- Expand Linux endpoint monitoring.
+- Implement and validate backup and disaster recovery procedures.
+- Develop additional incident response playbooks.
+- Expand security testing and performance monitoring.
+
+## Project Outcomes
+
+This project demonstrates practical experience in:
+
+- Network engineering
+- Systems administration
+- Windows Server administration
+- Active Directory management
+- Linux administration
+- Firewall administration
+- Security monitoring
+- SIEM deployment
+- Detection engineering
+- Security automation
+- Incident response
+- Technical troubleshooting
+- Cybersecurity documentation
+
+The completed environment demonstrates how freely available security technologies can be integrated to provide meaningful security monitoring and automated response capabilities for a simulated small business.
+
+## Final Project Deliverables
+
+| Deliverable | Document |
+|---|---|
+| Final Senior Project Report | [View Report](reports/CYBR4790_Final_Senior_Project_Report.docx) |
+| Security Testing Report | [View Testing Report](reports/CYBR4790_Final_Security_Testing_Report.docx) |
+| Network Architecture | [View Architecture](architecture/Final_Network_Architecture.docx) |
+| Network Topology | [View Diagram](architecture/Network_Topology.png) |
+| Firewall Rule Matrix | [View Firewall Rules](architecture/Firewall_Rule_Matrix.csv) |
+| IP Addressing | [View IP Addressing](architecture/IP_Addressing.csv) |
+| Final Presentation | [View Presentation](presentation/CYBR4790_Final_Presentation.pptx) |
+| Demonstration Guide | [View Guide](presentation/CYBR4790_Demonstration_Guide.docx) |
+| Testing Evidence | [View Evidence](evidence/) |
+| Master Evidence Index | [View Index](evidence/MASTER_EVIDENCE_INDEX.csv) |
+| Final Sprint Report | [View Sprint Report](docs/sprints/progress-report-sprint-4.md) |
+| Previous Sprint Reports | [View Sprint Archive](docs/sprints/) |
+
+## Project Completion Status
+
+- Network infrastructure: Complete
+- Active Directory and access management: Complete
+- Centralized security monitoring: Complete
+- Threat detection: Validated
+- Automated incident response: Validated
+- Security testing: Complete for documented test scenarios
+- Final documentation: Complete
+- Production hardening: Future development
+- Public source code export: Excluded from current handoff
+
+## Published Project Website
+
+GitHub Pages project case study: Pending publication.
+
+The published website will document the project without exposing the operational lab or its management interfaces to the public Internet.
+
+## Disclaimer
+
+This project was developed for educational and professional development purposes.
+
+All security testing was performed exclusively within an authorized, personally controlled virtual environment.
+
+No unauthorized systems or third-party networks were targeted.

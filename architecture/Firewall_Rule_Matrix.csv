@@ -1,0 +1,13 @@
+Scope,Action,IP,Source,Destination,Protocol/port,Purpose
+Floating,Block,IPv4,WAZUH_BLOCKLIST,Any,Any,Automated threat blocking
+LAN,Allow,IPv4,LAN net,Any,Any,Default allow
+LAN,Allow,IPv6,LAN net,Any,Any,Default allow
+OPT1,Allow,IPv4,OPT1 net,Any,Any,Temporary testing
+Servers,Allow,IPv4,Servers net,Any,Any,Temporary testing
+Windows client,Allow,IPv4,OPT4 net,10.10.30.10,Any,DC1 connectivity test
+Windows client,Allow,IPv4,OPT4 net,10.10.30.20,TCP 445,SMB
+OPT5,Allow,IPv4,10.10.60.10,10.10.60.1,ICMP,Gateway ping
+OPT5,Allow,IPv4,10.10.60.10,10.10.30.10,ICMP,DC1 ping
+OPT5,Allow,IPv4,10.10.60.10,!LAB_INTERNAL_NETWORKS,TCP 443,Updates
+OPT5,Allow,IPv4,10.10.60.10,10.10.30.10,TCP/UDP 53,DNS
+OPT5,Allow,IPv4,10.10.60.10,10.10.60.1,TCP 443,Firewall HTTPS

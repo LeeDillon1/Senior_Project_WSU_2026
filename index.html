@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CYBR 4790 Senior Project - Small Business Network Security and Automated Incident Response Lab">
+    <title>Dillon Lee | Cybersecurity Senior Project</title>
+
+    <style>
+        :root {
+            --background: #080f1c;
+            --surface: #111c2e;
+            --border: #24354b;
+            --accent: #38bdf8;
+            --success: #4ade80;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        nav {
+            background: #0b1423;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin-right: 18px;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .brand {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        header {
+            padding: 85px 6%;
+            background: linear-gradient(135deg, #0b1423, #142b42);
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            max-width: 950px;
+            margin: 20px 0;
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 850px;
+        }
+
+        .tag {
+            color: var(--success);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            background: var(--accent);
+            color: #080f1c;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 10px 0 0;
+        }
+
+        .button.secondary {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 20px 5%;
+        }
+
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .metric {
+            font-size: 38px;
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .diagram {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .workflow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .workflow-step {
+            flex: 1;
+            min-width: 150px;
+            padding: 20px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+        }
+
+        .arrow {
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--accent);
+        }
+
+        .pass {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .deliverables a {
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+        }
+
+        footer {
+            padding: 35px 6%;
+            text-align: center;
+            color: var(--muted);
+            background: #0b1423;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 45px 6%;
+            }
+
+            .arrow {
+                display: none;
+            }
+
+            .workflow-step {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <span class="brand">DL / CYBERSECURITY</span>
+    <div>
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#security">Security</a>
+        <a href="#results">Results</a>
+        <a href="#deliverables">Deliverables</a>
+    </div>
+</nav>
+
+<header>
+    <div class="tag">CYBR 4790 | SENIOR PROJECT | 2026</div>
+
+    <h1>Small Business Network Security and Automated Incident Response Lab</h1>
+
+    <p class="subtitle">
+        A virtual enterprise security environment demonstrating
+        network segmentation, centralized identity management,
+        security monitoring, threat detection, and automated
+        firewall incident response.
+    </p>
+
+    <p>
+        Dillon Lee | Weber State University
+    </p>
+
+    <a class="button" href="#deliverables">View Project Deliverables</a>
+
+    <a class="button secondary"
+       href="https://github.com/LeeDillon1/Senior_Project_WSU_2026">
+        GitHub Repository
+    </a>
+</header>
+
+<main>
+
+    <section id="overview">
+
+        <h2>01 / Project Overview</h2>
+
+        <p>
+            This senior project demonstrates how a small business
+            can implement an integrated cybersecurity environment
+            using virtualization and freely available security
+            technologies.
+        </p>
+
+        <p>
+            The environment combines enterprise networking,
+            Windows domain services, role-based access control,
+            centralized security monitoring, and automated
+            incident response within an isolated educational lab.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="metric">134</div>
+                <div>Estimated Project Hours</div>
+            </div>
+
+            <div class="card">
+                <div class="metric">8/8</div>
+                <div>SMB Access Control Tests Passed</div>
+            </div>
+
+            <div class="card">
+                <div class="metric">3</div>
+                <div>Active Wazuh Agents</div>
+            </div>
+
+            <div class="card">
+                <div class="metric">~60s</div>
+                <div>Automated Temporary Block</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="architecture">
+
+        <h2>02 / Network Architecture</h2>
+
+        <p>
+            The lab uses multiple virtual network segments,
+            centralized firewall routing, Windows servers,
+            client workstations, and a dedicated security
+            monitoring server.
+        </p>
+
+        <img class="diagram"
+             src="architecture/Network_Topology.png"
+             alt="Small business security lab network topology"
+             loading="lazy">
+
+        <h2>Technology Stack</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Virtualization</h3>
+                <p>VMware Workstation</p>
+            </div>
+
+            <div class="card">
+                <h3>Network Security</h3>
+                <p>OPNsense, network segmentation, firewall policies</p>
+            </div>
+
+            <div class="card">
+                <h3>Identity Management</h3>
+                <p>Windows Server, Active Directory, DNS, Group Policy</p>
+            </div>
+
+            <div class="card">
+                <h3>Security Monitoring</h3>
+                <p>Wazuh, Windows Event Logs, syslog, File Integrity Monitoring</p>
+            </div>
+
+            <div class="card">
+                <h3>Automation</h3>
+                <p>Python, REST API integration, Wazuh Active Response</p>
+            </div>
+
+            <div class="card">
+                <h3>Security Testing</h3>
+                <p>Kali Linux, PowerShell, Wireshark, SMB testing</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="security">
+
+        <h2>03 / Security Implementation</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Network Segmentation</h3>
+                <p>
+                    Separate virtual network segments and
+                    firewall policies provide traffic control
+                    between business systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Identity and Access Control</h3>
+                <p>
+                    Active Directory security groups and NTFS
+                    permissions restrict access to business
+                    file shares.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Centralized Logging</h3>
+                <p>
+                    Windows security events and OPNsense
+                    firewall logs are collected by Wazuh.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Threat Detection</h3>
+                <p>
+                    Custom detection rules identify repeated
+                    authentication failures during controlled
+                    security testing.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>File Integrity Monitoring</h3>
+                <p>
+                    Wazuh monitors designated file server
+                    directories for file creation, modification,
+                    and deletion.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Automated Response</h3>
+                <p>
+                    A Python active-response integration
+                    temporarily blocks an authorized test
+                    source through the OPNsense API.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>04 / Automated Incident Response</h2>
+
+        <p>
+            The primary technical accomplishment was validating
+            a complete detection and response workflow.
+        </p>
+
+        <div class="workflow">
+
+            <div class="workflow-step">
+                <strong>01</strong>
+                <p>Failed Authentication</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="workflow-step">
+                <strong>02</strong>
+                <p>Wazuh Event Correlation</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="workflow-step">
+                <strong>03</strong>
+                <p>Python Active Response</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="workflow-step">
+                <strong>04</strong>
+                <p>Temporary Firewall Block</p>
+            </div>
+
+            <div class="arrow">&rarr;</div>
+
+            <div class="workflow-step">
+                <strong>05</strong>
+                <p>Automatic Recovery</p>
+            </div>
+
+        </div>
+
+        <p class="muted">
+            The controlled test demonstrated authentication
+            failure detection, automatic blocking, and
+            connectivity restoration after approximately
+            60 seconds.
+        </p>
+
+    </section>
+
+    <section id="results">
+
+        <h2>05 / Security Testing Results</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Security Control</th>
+                        <th>Validation</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Active Directory</td>
+                        <td>Domain authentication</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>SMB Access Control</td>
+                        <td>Eight permission tests</td>
+                        <td class="pass">8/8 PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>Group Policy</td>
+                        <td>Network drive mapping</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>Endpoint Monitoring</td>
+                        <td>Three active agents</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>File Integrity Monitoring</td>
+                        <td>File change detection</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>Firewall Logging</td>
+                        <td>OPNsense syslog collection</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>Threat Detection</td>
+                        <td>Authentication correlation</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>Automated Response</td>
+                        <td>Temporary firewall blocking</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                    <tr>
+                        <td>Response Recovery</td>
+                        <td>Connectivity restoration</td>
+                        <td class="pass">PASS</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>06 / Security Framework Alignment</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Govern</h3>
+                <p>Security requirements and documented policies.</p>
+            </div>
+
+            <div class="card">
+                <h3>Identify</h3>
+                <p>Asset identification, threat modeling, and risk assessment.</p>
+            </div>
+
+            <div class="card">
+                <h3>Protect</h3>
+                <p>Access control, network segmentation, and authentication.</p>
+            </div>
+
+            <div class="card">
+                <h3>Detect</h3>
+                <p>Centralized monitoring, event correlation, and logging.</p>
+            </div>
+
+            <div class="card">
+                <h3>Respond</h3>
+                <p>Automated firewall blocking and incident response.</p>
+            </div>
+
+            <div class="card">
+                <h3>Recover</h3>
+                <p>Automatic connectivity restoration following temporary blocking.</p>
+            </div>
+
+        </div>
+
+        <p class="muted">
+            Conceptually aligned with NIST Cybersecurity
+            Framework 2.0. This project does not represent
+            formal compliance or certification.
+        </p>
+
+    </section>
+
+    <section id="deliverables">
+
+        <h2>07 / Project Deliverables</h2>
+
+        <div class="grid deliverables">
+
+            <div class="card">
+
+                <h3>Final Reports</h3>
+
+                <a href="reports/CYBR4790_Final_Senior_Project_Report.docx">
+                    Final Senior Project Report
+                </a>
+
+                <a href="reports/CYBR4790_Final_Security_Testing_Report.docx">
+                    Security Testing Report
+                </a>
+
+                <a href="docs/sprints/progress-report-sprint-4.md">
+                    Final Sprint Progress Report
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Architecture</h3>
+
+                <a href="architecture/Final_Network_Architecture.docx">
+                    Network Architecture Documentation
+                </a>
+
+                <a href="architecture/Network_Topology.png">
+                    Network Topology Diagram
+                </a>
+
+                <a href="architecture/Firewall_Rule_Matrix.csv">
+                    Firewall Rule Matrix
+                </a>
+
+                <a href="architecture/IP_Addressing.csv">
+                    IP Addressing Documentation
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Presentation</h3>
+
+                <a href="presentation/CYBR4790_Final_Presentation.pptx">
+                    Final Presentation
+                </a>
+
+                <a href="presentation/CYBR4790_Demonstration_Guide.docx">
+                    Live Demonstration Guide
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Project Evidence</h3>
+
+                <a href="evidence/MASTER_EVIDENCE_INDEX.csv">
+                    Master Evidence Index
+                </a>
+
+                <a href="https://github.com/LeeDillon1/Senior_Project_WSU_2026/tree/main/evidence">
+                    Security Testing Evidence
+                </a>
+
+                <a href="https://github.com/LeeDillon1/Senior_Project_WSU_2026/tree/main/docs/sprints">
+                    Previous Sprint Reports
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>08 / Limitations and Future Development</h2>
+
+        <div class="card">
+
+            <p>
+                This project is an educational proof of concept,
+                not a fully hardened production environment.
+            </p>
+
+            <ul>
+                <li>Refine temporary permissive firewall policies.</li>
+                <li>Expand intrusion detection using Suricata or Zeek.</li>
+                <li>Develop additional security correlation rules.</li>
+                <li>Expand automated response safeguards.</li>
+                <li>Implement comprehensive disaster recovery testing.</li>
+                <li>Expand vulnerability management capabilities.</li>
+            </ul>
+
+            <p>
+                The operational lab remains isolated.
+                Environment-specific credentials and raw security
+                configurations are excluded from this public
+                case study.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>09 / About the Project Author</h2>
+
+        <div class="card">
+
+            <h3>Dillon Lee</h3>
+
+            <p>
+                Cybersecurity and Network Management student
+                at Weber State University with CompTIA Security+
+                certification.
+            </p>
+
+            <p>
+                Professional interests include cybersecurity
+                operations, network security, systems
+                administration, threat detection, and security
+                automation.
+            </p>
+
+            <a href="https://github.com/LeeDillon1">
+                GitHub Profile
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Dillon Lee | Weber State University | CYBR 4790</p>
+
+    <p>Senior Project — Fall 2026</p>
+
+    <p>
+        All security testing was conducted in an authorized
+        educational virtual lab environment.
+    </p>
+
+</footer>
+
+</body>
+</html>

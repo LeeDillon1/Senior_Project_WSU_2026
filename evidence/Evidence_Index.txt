@@ -1,0 +1,9 @@
+CYBR4790 MASTER EVIDENCE — WORKING PACKAGE
+
+01_Initial_Network_Setup: three previously selected historical installation screenshots (not final topology).
+09_Threat_Detection/01_CLIENT01_failed_logon_rule_60122.png: Nov 4 Wazuh threat hunting shows CLIENT01 failed logon, level 5, rule 60122.
+10_Automated_Response: three previously reviewed Nov 23 screenshots; see included detailed index.
+
+Report priorities: failed logon detection and all three automated response screenshots.
+Pending: full archive review, credential screening, final topology, firewall rules, AD/DNS, file permissions, GPO, syslog, FIM, backup and final validation evidence. This package is not submission-ready.
+Original archive contains 926 entries and remains unchanged.

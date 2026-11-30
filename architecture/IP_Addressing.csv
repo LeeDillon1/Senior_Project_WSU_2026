@@ -1,0 +1,8 @@
+Interface,Device,VMware network,Subnet,Firewall IP
+WAN,em0,VMnet8 NAT,192.168.17.0/24,192.168.17.131
+LAN,em5,VMnet7,10.10.10.0/24,10.10.10.1
+OPT1,em1_vlan20,Cyber_Lab,10.10.20.0/24,10.10.20.1
+Servers,em2,VMnet3,10.10.30.0/24,10.10.30.1
+OPT3,em1_vlan40,Cyber_Lab,10.10.40.0/24,10.10.40.1
+WindowsNetworkClient,em3,VMnet4,10.10.25.0/24,10.10.25.1
+OPT5,em4,VMnet5*,10.10.60.0/24,10.10.60.1

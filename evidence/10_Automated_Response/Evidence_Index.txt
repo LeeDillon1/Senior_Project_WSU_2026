@@ -1,0 +1,14 @@
+CYBR4790 — curated evidence, part 1 (not complete)
+Scope: November 23 automated response. Original archive preserved.
+
+10_Automated_Response/01_SMB_test_failures_and_timeouts.png
+Screenshot 2026-11-23 230731.png
+Five failed logons followed by three connection timeouts; intentionally invalid test password masked.
+
+10_Automated_Response/02_Wazuh_agents_and_automatic_response.png
+Screenshot 2026-11-23 230822.png
+Configuration checks return zero, agents active, successful add and delete of lab source IP.
+
+10_Automated_Response/03_SMB_connectivity_restored.png
+Screenshot 2026-11-23 230902.png
+TCP port 445 open again after response timeout.
