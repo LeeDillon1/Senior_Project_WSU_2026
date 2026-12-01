@@ -7,7 +7,7 @@
 **Institution:** Weber State University  
 **Semester:** Fall 2026  
 **Field:** Cybersecurity and Network Management  
-**Project Hours:** Approximately 134 hours  
+**Project Hours:** 134 hours  
 
 ---
 ## Live Project Website
