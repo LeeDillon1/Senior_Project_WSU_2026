@@ -1,7 +1,7 @@
 
 # Small Business Network Security and Automated Incident Response Lab
 
-## CYBR 4790 — Senior Capstone Project
+## Senior Capstone Project
 
 **Author:** Dillon Lee  
 **Institution:** Weber State University  
